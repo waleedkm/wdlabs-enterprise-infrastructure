@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+*.tfstate*
+*.tfvars
+secrets/
+private/
+__pycache__/
+.venv/
+.vscode/
