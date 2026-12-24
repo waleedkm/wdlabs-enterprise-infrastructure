@@ -1,0 +1,6 @@
+*.env
+.env*
+local.settings.json
+*.log
+*.bak
+private/
