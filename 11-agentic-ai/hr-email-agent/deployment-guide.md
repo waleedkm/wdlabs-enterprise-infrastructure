@@ -1,3 +1,0 @@
-# Deployment guide
-
-Documentation pending.
