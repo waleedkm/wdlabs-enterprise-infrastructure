@@ -1,0 +1,15 @@
+// Run each query separately in Log Analytics (resource-specific tables).
+AGWFirewallLogs
+| order by TimeGenerated desc
+| take 50
+
+AGWFirewallLogs
+| where Action =~ "Blocked"
+| project TimeGenerated, ClientIp, RequestUri, RuleId, Action
+
+AGWAccessLogs
+| where HttpStatus >= 400
+| summarize Count=count() by HttpStatus
+
+AGWAccessLogs
+| summarize Requests=count() by bin(TimeGenerated, 5m), HttpStatus
