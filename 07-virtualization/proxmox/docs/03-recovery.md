@@ -1,0 +1,8 @@
+# Backup, restoration, snapshots and cloning
+Use the current container ID from `pct list` (102 at the time of the original exercise). Create a stopped-mode backup: `vzdump 102 --storage local --mode stop --compress zstd`. This incurs downtime. Restore through local > Backups to an unused ID, change the restored IP before startup, and verify Nginx via curl. The restore was reported complete.
+
+For Ubuntu VM 100, confirm QCOW2 snapshot support with `qm config 100`. Create a snapshot with `qm snapshot 100 before_upgrade`, create a disposable test file inside the guest, then roll back with `qm rollback 100 before_upgrade`. Rollback discards subsequent changes; verify the test file is absent. Start the guest if needed. Snapshot exercise reported complete.
+
+Template exercise: clone VM 100 to 110 using `qm clone 100 110 --name Ubuntu-Template --full 1 --storage local`. Disconnect networking before booting the clone to avoid duplicate static IPs. Prepare unique machine identity, SSH host keys and network settings; cloud-init cleanup applies only if installed. Shut down and convert with `qm template 110`. Deploy a full clone with `qm clone 110 111 --name Ubuntu02 --full 1 --storage local` or a linked clone with `qm clone 110 112 --name Ubuntu03 --full 0` where supported. Assign unique IP and hostname before reconnecting. Template 110 and linked-clone target 112 appeared in the later inventory. Do not delete a base template while dependent clones exist.
+
+Directory-backed LXC storage normally lacks native snapshots. Local backups share the host failure domain; use separate backup storage in production.

@@ -1,0 +1,9 @@
+*.iso
+*.qcow2
+*.raw
+*.vma*
+*.tar.zst
+*.log
+.env
+*.pem
+*.key
